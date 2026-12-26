@@ -4,6 +4,18 @@ Jednostavna statična web-stranica bez backenda i bez build koraka. Izvorne foto
 
 Live stranica: [diamondbandcroatia.com](https://diamondbandcroatia.com/)
 
+## Jezici i objava
+
+Engleski je na `/`, hrvatski na `/hr/`, a njemački na `/de/`. Svaki jezik ima vlastiti
+`index.html` i `404.html`. Svi koriste iste fotografije, `styles.css` i `script.js` iz
+korijena paketa. Za lokalni pregled pokreni poslužitelj iz korijena paketa kako bi
+poveznice na jezike i slike radile i iz podmapa.
+
+Kad mijenjaš sadržaj, uskladi `index.html`, `hr/index.html` i `de/index.html` u obje
+mape. Za najavu singla u sve tri verzije upiši isti trenutak u `time datetime`,
+a termin za publiku i oznaku `data-released` prilagodi jeziku stranice.
+U produkcijskom sitemapu ažuriraj `lastmod` pri značajnim promjenama sadržaja.
+
 ## Lokalni pregled
 
 U PowerShellu:
@@ -47,7 +59,7 @@ paket dopušta indeksiranje i sadrži:
 - apsolutne slike za dijeljenje i Twitter Card metapodatke;
 - `MusicGroup` i `WebSite` JSON-LD strukturirane podatke;
 - `robots.txt` koji dopušta indeksiranje;
-- `sitemap.xml` s canonical početnom stranicom;
+- `sitemap.xml` s adresama svih triju jezičnih verzija;
 - sigurnosne headere bez produkcijskog `X-Robots-Tag: noindex` pravila.
 
 `404.html` namjerno ostaje `noindex`. Za produkciju uvijek prenesi sadržaj

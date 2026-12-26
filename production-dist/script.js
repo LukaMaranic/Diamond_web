@@ -3,12 +3,15 @@ document.documentElement.classList.add("js");
 const header = document.querySelector("[data-header]");
 const menu = document.querySelector("[data-menu]");
 const menuToggle = document.querySelector("[data-menu-toggle]");
+const languageSwitch = document.querySelector(".language-switch");
+const languageLinks = languageSwitch ? [...languageSwitch.querySelectorAll("a")] : [];
 const menuLinks = menu ? [...menu.querySelectorAll("a")] : [];
+
 const mainContent = document.querySelector("main");
 const siteFooter = document.querySelector(".site-footer");
 const siteBrand = header?.querySelector(".brand");
 const skipLink = document.querySelector(".skip-link");
-const mobileMenuQuery = window.matchMedia("(max-width: 900px)");
+const mobileMenuQuery = window.matchMedia("(max-width: 1080px)");
 const navigationTargets = menuLinks
   .map((link) => {
     const targetId = link.getAttribute("href")?.slice(1);
@@ -22,7 +25,7 @@ function updateHeader() {
 }
 
 function setPageInert(isInert) {
-  [mainContent, siteFooter, siteBrand, skipLink].forEach((element) => {
+  [mainContent, siteFooter, siteBrand, languageSwitch, skipLink].forEach((element) => {
     element?.toggleAttribute("inert", isInert);
   });
 }
@@ -46,7 +49,7 @@ function closeMenu(restoreFocus = false) {
   const wasOpen = menu.classList.contains("is-open");
   menu.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open navigation");
+  menuToggle.setAttribute("aria-label", menuToggle.dataset.openLabel);
   document.body.classList.remove("menu-open");
   setPageInert(false);
   syncMenuAccessibility(false);
@@ -64,7 +67,7 @@ function openMenu() {
   menuOpener = document.activeElement;
   menu.classList.add("is-open");
   menuToggle.setAttribute("aria-expanded", "true");
-  menuToggle.setAttribute("aria-label", "Close navigation");
+  menuToggle.setAttribute("aria-label", menuToggle.dataset.closeLabel);
   document.body.classList.add("menu-open");
   syncMenuAccessibility(true);
   setPageInert(true);
@@ -113,7 +116,7 @@ if (premiereTime) {
       // Recheck long waits within the browser's maximum timer delay.
       window.setTimeout(updatePremiere, Math.min(remaining, 2147483647));
     } else {
-      premiere.textContent = "Official music video";
+      premiere.textContent = premiere.dataset.released;
     }
   }
 
@@ -123,7 +126,7 @@ if (premiereTime) {
 document.querySelectorAll("[data-video-id]").forEach((trigger) => {
   trigger.addEventListener("click", (event) => {
     const videoId = trigger.dataset.videoId;
-    const videoTitle = trigger.dataset.videoTitle || "Diamond video";
+    const videoTitle = trigger.dataset.videoTitle || trigger.getAttribute("aria-label");
 
     if (!videoId) return;
     event.preventDefault();
@@ -146,6 +149,8 @@ const gallery = document.querySelector("[data-gallery]");
 
 if (gallery) {
   const slides = [...gallery.querySelectorAll("[data-gallery-slide]")];
+  const photoLabel = (index, template = gallery.dataset.counterLabel) =>
+    template.replace("{n}", index + 1).replace("{total}", slides.length);
   const previousButton = gallery.querySelector("[data-gallery-prev]");
   const nextButton = gallery.querySelector("[data-gallery-next]");
   const openButton = gallery.querySelector("[data-gallery-open]");
@@ -154,6 +159,7 @@ if (gallery) {
   const liveRegion = gallery.querySelector("[data-gallery-live]");
   const stage = gallery.querySelector(".gallery-stage");
   const lightbox = document.querySelector("[data-gallery-lightbox]");
+  const galleryTitle = lightbox?.getAttribute("aria-label");
   const lightboxFrame = lightbox?.querySelector("[data-lightbox-frame]");
   const lightboxFigure = lightbox?.querySelector(".lightbox-figure");
   const lightboxImage = lightbox?.querySelector("[data-lightbox-image]");
@@ -210,12 +216,12 @@ if (gallery) {
     if (openButton) {
       openButton.setAttribute(
         "aria-label",
-        `Open photo ${currentIndex + 1} of ${slides.length} in full screen`,
+        photoLabel(currentIndex, gallery.dataset.expandLabel),
       );
     }
 
     if (announce && liveRegion && currentImage) {
-      liveRegion.textContent = `Photo ${currentIndex + 1} of ${slides.length}: ${currentImage.alt}`;
+      liveRegion.textContent = `${photoLabel(currentIndex)}: ${currentImage.alt}`;
     }
 
     if (announce) {
@@ -253,7 +259,7 @@ if (gallery) {
     lightboxCounter?.toggleAttribute("hidden", !isGalleryMode);
     lightbox?.setAttribute(
       "aria-label",
-      isGalleryMode ? "Expanded Diamond photo gallery" : "Expanded Diamond band photo",
+      isGalleryMode ? galleryTitle : lightbox.dataset.bandLabel,
     );
   }
 
@@ -331,7 +337,7 @@ if (gallery) {
 
     const currentImage = slides[currentIndex]?.querySelector("img");
     if (lightboxMode === "gallery" && liveRegion && currentImage) {
-      liveRegion.textContent = `Photo ${currentIndex + 1} of ${slides.length}: ${currentImage.alt}`;
+      liveRegion.textContent = `${photoLabel(currentIndex)}: ${currentImage.alt}`;
     }
 
     if (lightboxOpener instanceof HTMLElement) {
@@ -456,8 +462,8 @@ if (gallery) {
 
   slides.forEach((slide, index) => {
     slide.setAttribute("role", "group");
-    slide.setAttribute("aria-roledescription", "slide");
-    slide.setAttribute("aria-label", `${index + 1} of ${slides.length}`);
+    slide.setAttribute("aria-roledescription", gallery.dataset.slideLabel);
+    slide.setAttribute("aria-label", photoLabel(index));
   });
   if (totalCounter) totalCounter.textContent = String(slides.length);
   showSlide(0, false);
@@ -508,6 +514,11 @@ function updateActiveNavigation() {
   navigationTargets.forEach(({ link, section }) => {
     if (section?.getBoundingClientRect().top <= activationLine) activeLink = link;
   });
+
+  const activeSection = activeLink?.hash || "";
+  for (const link of languageLinks) {
+    if (link.hash !== activeSection) link.hash = activeSection;
+  }
 
   menuLinks.forEach((link) => {
     if (link === activeLink) {

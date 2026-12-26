@@ -27,7 +27,6 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
   overflow-x: hidden;
   background: var(--ink);
   color: var(--paper);
@@ -101,6 +100,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   height: var(--header-height);
   padding: 0 var(--page-gutter);
   border-bottom: 1px solid transparent;
@@ -145,7 +145,7 @@ a {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 3vw, 3rem);
+  gap: clamp(1rem, 2.2vw, 3rem);
 }
 
 .primary-nav a {
@@ -305,8 +305,9 @@ a {
 .hero-copy {
   max-width: 35rem;
   margin: 2rem auto 0;
-  color: rgba(238, 234, 225, 0.72);
-  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  color: var(--paper);
+  text-shadow: 0 1px 5px var(--ink);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
   animation: rise-in 800ms 460ms both;
 }
 
@@ -513,8 +514,8 @@ a {
 .release-copy h2 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 0.92;
   text-transform: uppercase;
 }
@@ -1424,7 +1425,7 @@ html:not(.js) .gallery-meta {
   50% { opacity: 0.38; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   :root {
     --header-height: 68px;
   }
@@ -1461,15 +1462,21 @@ html:not(.js) .gallery-meta {
     transform: translateY(-4px) rotate(-45deg);
   }
 
+  .menu-open .site-header {
+    backdrop-filter: none;
+    transition: none;
+  }
+
   .js .primary-nav {
     position: fixed;
     inset: 0;
     z-index: 101;
     display: flex;
-    flex-direction: column;
+    flex-flow: column nowrap;
     justify-content: center;
+    justify-content: safe center;
     gap: 1rem;
-    padding: 6rem var(--page-gutter);
+    padding: calc(var(--header-height) + 1rem) var(--page-gutter) 2rem;
     overflow-y: auto;
     transform: translateX(100%);
     visibility: hidden;
@@ -1490,7 +1497,10 @@ html:not(.js) .gallery-meta {
 
   .js .primary-nav a {
     font-family: var(--display);
-    font-size: clamp(3rem, 12vw, 6rem);
+    font-size: clamp(2rem, min(11vw, 9svh), 4.5rem);
+    font-weight: 400;
+    max-width: 100%;
+    text-align: center;
     letter-spacing: -0.02em;
     line-height: 1;
   }
@@ -1682,6 +1692,90 @@ html:not(.js) .gallery-meta {
     font-size: 1.1rem;
   }
 
+}
+
+.language-switch {
+  order: 1;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.language-switch a {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.75rem;
+  color: var(--paper);
+  text-shadow: 0 1px 5px var(--ink);
+}
+
+.language-switch a:hover,
+.language-switch a:focus-visible,
+.language-switch a[aria-current="page"] {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 2px;
+}
+
+.booking-copy {
+  max-width: 34rem;
+  margin: 1.5rem auto 0;
+  color: var(--paper-muted);
+}
+
+html:lang(hr) .statement h2,
+html:lang(de) .statement h2 {
+  font-size: clamp(2rem, 8.5vw, 8rem);
+}
+
+html:lang(hr) .contact h2,
+html:lang(de) .contact h2 {
+  font-size: clamp(2.25rem, 11vw, 10rem);
+}
+
+html:lang(hr) .section-heading h2,
+html:lang(de) .section-heading h2 {
+  font-size: clamp(2.2rem, 10vw, 9.5rem);
+}
+
+@media (min-width: 1081px) {
+  .primary-nav {
+    margin-left: auto;
+    margin-right: clamp(1.25rem, 3vw, 3rem);
+  }
+}
+
+@media (max-width: 1080px) {
+  .language-switch {
+    order: 0;
+    margin-left: auto;
+    margin-right: clamp(0.25rem, 2vw, 1.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    gap: 0.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .site-header .brand-mark {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .site-header .brand {
+    gap: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .language-switch a {
+    min-width: 2.1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

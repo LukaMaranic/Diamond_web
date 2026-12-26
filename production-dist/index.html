@@ -7,9 +7,13 @@
     <meta name="color-scheme" content="dark">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="https://diamondbandcroatia.com/">
+    <link rel="alternate" hreflang="en" href="https://diamondbandcroatia.com/">
+    <link rel="alternate" hreflang="hr" href="https://diamondbandcroatia.com/hr/">
+    <link rel="alternate" hreflang="de" href="https://diamondbandcroatia.com/de/">
+    <link rel="alternate" hreflang="x-default" href="https://diamondbandcroatia.com/">
     <meta
       name="description"
-      content="Discover Diamond, a modern hard rock band from Zagreb, Croatia, performing original music and hard-hitting covers."
+      content="Diamond is a modern hard rock band from Zagreb, Croatia. Listen to Lone Wolf, watch our music videos and contact us for live shows."
     >
     <meta name="application-name" content="Diamond">
     <meta property="og:title" content="Diamond | Modern Hard Rock Band from Zagreb, Croatia">
@@ -19,7 +23,9 @@
     >
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Diamond">
-    <meta property="og:locale" content="en_HR">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="hr_HR">
+    <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:url" content="https://diamondbandcroatia.com/">
     <meta property="og:image" content="https://diamondbandcroatia.com/assets/diamond-live-hero-large.jpg">
     <meta property="og:image:secure_url" content="https://diamondbandcroatia.com/assets/diamond-live-hero-large.jpg">
@@ -36,10 +42,10 @@
     <meta name="twitter:image" content="https://diamondbandcroatia.com/assets/diamond-live-hero-large.jpg">
     <meta name="twitter:image:alt" content="Diamond performing live on stage">
     <title>Diamond | Modern Hard Rock Band from Zagreb, Croatia</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="mask-icon" href="favicon.svg" color="#89cbc3">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="mask-icon" href="/favicon.svg" color="#89cbc3">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/script.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -49,8 +55,12 @@
             "@id": "https://diamondbandcroatia.com/#website",
             "url": "https://diamondbandcroatia.com/",
             "name": "Diamond",
-            "description": "Official website of Diamond, a modern hard rock band from Zagreb, Croatia.",
-            "inLanguage": "en",
+            "description": "Diamond is a modern hard rock band from Zagreb, Croatia. Listen to Lone Wolf, watch our music videos and contact us for live shows.",
+            "inLanguage": [
+              "en",
+              "hr",
+              "de"
+            ],
             "about": {
               "@id": "https://diamondbandcroatia.com/#band"
             }
@@ -81,6 +91,20 @@
               "https://open.spotify.com/artist/2r2g8ywRwxwmCtS0eXyNKA",
               "https://www.youtube.com/@Diamond2022"
             ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://diamondbandcroatia.com/#webpage",
+            "url": "https://diamondbandcroatia.com/",
+            "name": "Diamond | Modern Hard Rock Band from Zagreb, Croatia",
+            "description": "Diamond is a modern hard rock band from Zagreb, Croatia. Listen to Lone Wolf, watch our music videos and contact us for live shows.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://diamondbandcroatia.com/#website"
+            },
+            "about": {
+              "@id": "https://diamondbandcroatia.com/#band"
+            }
           }
         ]
       }
@@ -98,12 +122,20 @@
         <span>DIAMOND</span>
       </a>
 
+      <nav class="language-switch" aria-label="Language">
+        <a href="/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+        <a href="/hr/" lang="hr" hreflang="hr" aria-label="Hrvatski">HR</a>
+        <a href="/de/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+      </nav>
+
       <button
         class="menu-toggle"
         type="button"
         aria-expanded="false"
         aria-controls="primary-navigation"
         aria-label="Open navigation"
+        data-open-label="Open navigation"
+        data-close-label="Close navigation"
         data-menu-toggle
       >
         <span></span>
@@ -176,7 +208,7 @@
           <div class="single-copy">
             <p class="eyebrow">New single</p>
             <h2 id="single-title">Dancing <span>Around</span></h2>
-            <p class="single-premiere">
+            <p class="single-premiere" data-released="Official music video">
               YouTube premiere<br>
               <time datetime="2026-12-27T20:00:00+01:00">27 December 2026 · 20:00 CET</time>
             </p>
@@ -238,12 +270,10 @@
             <span class="diamond-glyph" aria-hidden="true">◇</span>
             <p class="lead">Diamond is a modern hard rock band from Zagreb, Croatia.</p>
             <p>
-              With one studio album already released and a new record on the way, the band has
-              brought its original material, alongside a hard-hitting selection of covers, to stages
-              in Zagreb, Rijeka and Bistra.
+              We’ve played our own songs and covers in Zagreb, Rijeka and Bistra. We’re now working on the follow-up to our debut album, Lone Wolf.
             </p>
             <p>
-              Diamond was named the audience winner of the 4th Svir Đir festival.
+              We won the audience award at the fourth Svir Đir festival.
             </p>
             <div class="status-note">
               <span class="status-dot" aria-hidden="true"></span>
@@ -302,7 +332,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open YouTube profile
+                Album on YouTube
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -384,6 +414,9 @@
         <div
           class="gallery-carousel reveal"
           data-gallery
+          data-counter-label="Photo {n} of {total}"
+          data-expand-label="Open photo {n} of {total} in full screen"
+          data-slide-label="slide"
           role="region"
           aria-roledescription="carousel"
           aria-label="Diamond photo gallery"
@@ -434,6 +467,7 @@
         <div class="contact-inner reveal">
           <p class="eyebrow">Get in touch</p>
           <h2 id="contact-title">Contact Us</h2>
+          <p class="booking-copy">To book Diamond for a show, email us the date, city and venue.</p>
           <div class="booking">
             <p class="booking-label">Band / Booking</p>
             <a class="contact-email" href="mailto:diamondband2022@gmail.com" aria-label="diamondband2022@gmail.com">
@@ -461,7 +495,7 @@
       </section>
     </main>
 
-    <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Expanded Diamond photo gallery">
+    <dialog class="gallery-lightbox" data-gallery-lightbox data-band-label="Expanded Diamond band photo" aria-label="Expanded Diamond photo gallery">
       <div class="lightbox-frame" data-lightbox-frame>
         <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close expanded photo">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
