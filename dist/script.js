@@ -101,6 +101,25 @@ menuLinks.forEach((link) => {
   });
 });
 
+const premiere = document.querySelector(".single-premiere");
+const premiereTime = premiere?.querySelector("time");
+
+if (premiereTime) {
+  const startsAt = Date.parse(premiereTime.dateTime);
+
+  function updatePremiere() {
+    const remaining = startsAt - Date.now();
+    if (remaining > 0) {
+      // Recheck long waits within the browser's maximum timer delay.
+      window.setTimeout(updatePremiere, Math.min(remaining, 2147483647));
+    } else {
+      premiere.textContent = "Official music video";
+    }
+  }
+
+  updatePremiere();
+}
+
 document.querySelectorAll("[data-video-id]").forEach((trigger) => {
   trigger.addEventListener("click", (event) => {
     const videoId = trigger.dataset.videoId;

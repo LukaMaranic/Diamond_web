@@ -426,6 +426,64 @@ a {
   letter-spacing: 0.18em;
 }
 
+.single {
+  padding-block: clamp(4rem, 7vw, 8rem);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(115deg, #101e22, #080b0c 65%);
+}
+
+.single-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.single-copy h2 {
+  font-size: clamp(3rem, 6.4vw, 5.8rem);
+}
+
+.single-copy h2 span {
+  display: block;
+  color: var(--accent);
+}
+
+.single-premiere {
+  margin: 1.5rem 0 0;
+  color: var(--paper-muted);
+}
+
+.single-premiere time {
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.single-copy .text-link {
+  border-color: var(--accent);
+}
+
+.single-copy .text-link:hover,
+.single-copy .text-link:focus-visible {
+  color: var(--accent);
+}
+
+.single iframe {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .single-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+  }
+
+  .single-copy h2 {
+    font-size: clamp(2.9rem, 13vw, 5.5rem);
+  }
+}
+
 .statement {
   overflow: hidden;
   background:
@@ -448,6 +506,7 @@ a {
   margin: 0 auto clamp(5rem, 10vw, 9rem);
 }
 
+.single-copy h2,
 .statement h2,
 .section-heading h2,
 .contact h2,
